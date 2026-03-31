@@ -39,26 +39,26 @@
 <body>
 
 <div class="card login-card p-4">
-    
+
     <h3 class="text-center login-title mb-4">Login</h3>
-    
+
     @if(session('error'))
     <div class="alert alert-danger">
         {{ session('error') }}
     </div>
     @endif
 
-    <form action="/login" method="POST">
+    <form action="/login2" method="POST">
         @csrf
 
         <div class="mb-3">
             <label>Email</label>
-            <input type="email" name="email" class="form-control">
+            <input type="email" name="email" required class="form-control">
         </div>
 
         <div class="mb-3">
             <label>Password</label>
-            <input type="password" name="password" class="form-control">
+            <input type="password" name="password" required class="form-control">
         </div>
 
         <button class="btn btn-primary w-100">

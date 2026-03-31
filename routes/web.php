@@ -7,7 +7,7 @@ Route::get('/', function () {
 });
 // Route::get('/login', function () {
 //     return view('login');
-// }); 
+// });
 
 // Route::get('/dashboard', function () {
 //     return view('dashboard');
@@ -23,8 +23,12 @@ Route::get('/login', function () {
 });
 
 Route::post('/login', [AuthController::class, 'login']);
+Route::get('/login2', [AuthController::class, 'login']);
 
 Route::get('/dashboard', function () {
+    if (!session()->has('email')) {
+        return redirect('/login');
+    }
     return view('dashboard');
 });
 
