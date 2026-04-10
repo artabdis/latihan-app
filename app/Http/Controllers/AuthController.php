@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-
-class AuthController extends Controller
-{
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+class AuthController extends Controller {
     public function login(Request $request)
     {
 
@@ -24,6 +24,15 @@ class AuthController extends Controller
 
     public function logout()
     {
-        return redirect('/login');
+    session()->flush();
+    return redirect('/login');
     }
+
+    public function pengguna()
+    {
+        $pengguna = DB::table('pengguna')->get();
+
+        return view('daftar_pengguna', compact('pengguna'));
+    }
+
 }

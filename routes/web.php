@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
+use Illuminate\Support\Facades\DB;
 Route::get('/', function () {
     return view('welcome');
 });
@@ -23,13 +23,19 @@ Route::get('/login', function () {
 });
 
 Route::post('/login', [AuthController::class, 'login']);
-Route::get('/login2', [AuthController::class, 'login']);
+// Route::get('/login2', [AuthController::class, 'login']);
+
+// Route::get('/dashboard', function () {
+//     if (!session()->has('email')) {
+//         return redirect('/login');
+//     }
+//     return view('daftar_pengguna');
+// });
 
 Route::get('/dashboard', function () {
-    if (!session()->has('email')) {
-        return redirect('/login');
-    }
-    return view('dashboard');
+    $pengguna = DB::table('pengguna')->get();
+    return view('daftar_pengguna', compact('pengguna'));
 });
+Route::get('/pengguna', [AuthController::class, 'pengguna']);
 
 Route::get('/logout', [AuthController::class, 'logout']);
