@@ -10,11 +10,10 @@ class LatihanApp extends Model
 {
     use HasFactory;
 
-    protected $table = 'pengguna'; // tidak perlu public.
+    protected $table = 'public.pengguna';
     protected $fillable = ['nama', 'email', 'password'];
     protected $primaryKey = 'id';
 
-    // OPTIONAL (kalau tetap mau pakai query manual)
     public function getPengguna()
     {
         return DB::table('pengguna')->get();

@@ -28,11 +28,11 @@ class AuthController extends Controller {
     return redirect('/login');
     }
 
-    public function pengguna()
-    {
-        $pengguna = DB::table('pengguna')->get();
+    // public function pengguna()
+    // {
+    //     $pengguna = DB::table('pengguna')->get();
 
-        return view('daftar_pengguna', compact('pengguna'));
-    }
+    //     return view('daftar_pengguna', compact('pengguna'));
+    // }
 
 }

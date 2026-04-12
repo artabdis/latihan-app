@@ -17,6 +17,8 @@ Route::get('/', function () {
 // Route::view('/dashboard', 'dashboard');
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\PenggunaController;
+use App\Http\Controllers\UserController;
 
 Route::get('/login', function () {
     return view('login');
@@ -33,9 +35,11 @@ Route::post('/login', [AuthController::class, 'login']);
 // });
 
 Route::get('/dashboard', function () {
-    $pengguna = DB::table('pengguna')->get();
+    $pengguna = DB::table('pengguna')
+    ->orderBy('id', 'asc') ->get();
     return view('daftar_pengguna', compact('pengguna'));
 });
-Route::get('/pengguna', [AuthController::class, 'pengguna']);
+Route::get('/pengguna', [UserController::class, 'pengguna']);
 
 Route::get('/logout', [AuthController::class, 'logout']);
+
